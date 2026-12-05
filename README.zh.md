@@ -27,13 +27,6 @@ podman run --rm -it \
 ## 生成并签发服务器证书
 
 ```sh
-cat << 'EOF' > ./server_san.cnf
-[ alt_names ]
-DNS.1 = api.example.local
-DNS.2 = localhost
-IP.1  = 127.0.0.1
-EOF
-
 openssl genpkey \
   -algorithm EC \
   -pkeyopt ec_paramgen_curve:secp384r1 \
@@ -43,7 +36,8 @@ openssl req \
   -new \
   -key ./server.key \
   -sha384 \
-  -subj "/C=CN/O=MyLocalOrg/CN=api.example.local" \
+  -subj "/C=CN/O=MyLocalOrg/CN=api.internal" \
+  -addext "subjectAltName = DNS:api.internal, DNS:web.localdomain, IP:192.168.1.10" \
   -out ./server.csr
 
 podman run --rm -it \

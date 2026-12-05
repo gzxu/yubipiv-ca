@@ -4,6 +4,3 @@ subjectKeyIdentifier   = hash
 authorityKeyIdentifier = keyid,issuer:always
 keyUsage               = critical, digitalSignature
 extendedKeyUsage       = serverAuth
-subjectAltName         = @alt_names
-
-.include /mnt/server_san.cnf
