@@ -1,0 +1,17 @@
+openssl_conf = openssl_init
+
+[openssl_init]
+providers = provider_sect
+
+[provider_sect]
+default    = default_sect
+pkcs11prov = pkcs11_sect
+
+[default_sect]
+activate = 1
+
+[pkcs11_sect]
+identity      = pkcs11prov
+module        = /usr/lib/ossl-modules/pkcs11prov.so
+pkcs11_module = /usr/lib/libykcs11.so.2
+activate      = 1

@@ -7,9 +7,12 @@ RUN apk add --no-cache \
         yubico-piv-tool \
         yubico-piv-tool-libs
 
-WORKDIR /work
+COPY --chmod=755 bin/ /usr/local/bin/
+COPY opt/ /opt/
+WORKDIR /mnt
 
 ENV LANG=C \
-    LC_ALL=C
+    LC_ALL=C \
+    OPENSSL_CONF=/opt/pkcs11.cnf
 
-ENTRYPOINT ["/bin/sh"]
+CMD ["/bin/sh"]
