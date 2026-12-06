@@ -53,24 +53,18 @@ podman run --rm -it \
 ## Create and sign a client certificate
 
 ```sh
-openssl genpkey \
-  -algorithm EC \
-  -pkeyopt ec_paramgen_curve:secp384r1 \
-  -out ./client.key
-
-openssl req \
-  -new \
-  -key ./client.key \
-  -sha384 \
-  -subj "/C=CN/O=MyLocalOrg/CN=client-01" \
-  -out ./client.csr
-
 podman run --rm -it \
   -v /run/pcscd:/run/pcscd:ro \
   -v "$PWD:/mnt" \
   ghcr.io/gzxu/yubipiv-ca:latest \
   sign-client.sh \
-  -days 365 \
-  -in ./client.csr \
-  -out ./client.pem
+  --subj="/C=CN/O=MyLocalOrg/CN=client-01" \
+  --days=365 \
+  --out=./client.p12
+```
+
+Inspect the result with:
+
+```sh
+openssl pkcs12 -in ./client.p12 -info -noout
 ```
