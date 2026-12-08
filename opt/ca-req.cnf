@@ -13,4 +13,4 @@ subjectKeyIdentifier   = hash
 authorityKeyIdentifier = keyid:always,issuer
 basicConstraints       = critical, CA:true
 keyUsage               = critical, cRLSign, keyCertSign
-nameConstraints        = critical, permitted;DNS:internal, permitted;DNS:localdomain, permitted;IP:192.168.0.0/255.255.0.0
+nameConstraints        = critical, permitted;DNS:internal, permitted;DNS:nvidia.com, permitted;DNS:localdomain, permitted;IP:192.168.0.0/255.255.0.0
